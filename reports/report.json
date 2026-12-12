@@ -1,0 +1,2284 @@
+{
+ "machine": {
+  "platform": "macOS-15.7.9-x86_64-i386-64bit",
+  "processor": "Intel(R) Core(TM) i7-8569U CPU @ 2.80GHz (x86_64)",
+  "quantisation_backend": "x86"
+ },
+ "sources": [
+  {
+   "name": "water",
+   "repo": "Francesco/peixos-fish",
+   "licence": "Creative Commons (declared 'cc' on the dataset card)",
+   "domain": "fish photographed in water",
+   "note": "A Roboflow Universe project redistributed on the Hugging Face Hub. Category 0 is a Roboflow placeholder supercategory and carries no real boxes, so it is dropped on load."
+  },
+  {
+   "name": "deck",
+   "repo": "Francesco/fish-market-ggjso",
+   "licence": "Creative Commons (declared 'cc' on the dataset card)",
+   "domain": "fish photographed out of water on a surface",
+   "note": "Fish laid out on a market surface. Not vessel footage, and this project does not pretend it is: it is the closest public stand-in for the out-of-water, overhead, artificially lit view a catch camera gets, and it is used only to measure the size of the domain gap, never to claim performance at sea."
+  }
+ ],
+ "sources_rejected": [
+  {
+   "source": "mieraehh/5_Malaysian_Fish_Species_in_Turbid_Water",
+   "why": "No licence declared on the dataset card. Turbid-water imagery would have been the better robustness domain, but an undeclared licence is not a licence."
+  },
+  {
+   "source": "Francesco/underwater-objects-5v7p8",
+   "why": "Mixed underwater objects rather than fish; the class list does not support a catch-counting task."
+  },
+  {
+   "source": "fishnet.ai",
+   "why": "Genuine electronic-monitoring footage from fishing vessels, which is exactly the right domain, but access is by request rather than open download, so it cannot be part of a pipeline anyone can re-run."
+  },
+  {
+   "source": "DeepFish (alzayats.github.io/DeepFish)",
+   "why": "Habitat-level classification and segmentation rather than instance boxes, and a single-archive download in the gigabytes."
+  }
+ ],
+ "settings": {
+  "counting_epochs": 30,
+  "counting_width": 20,
+  "species_epochs": 14,
+  "species_width": 20,
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "domains": {
+  "water": {
+   "images": 1200,
+   "objects": 12970,
+   "images_with_no_object": 10,
+   "objects_per_image_mean": 10.808,
+   "objects_per_image_max": 77,
+   "median_object_side_pixels": 27.7,
+   "median_object_share_of_frame": 0.00187,
+   "published_split": {
+    "test": 261,
+    "train": 821,
+    "validation": 118
+   },
+   "classes": {
+    "peix": 12246,
+    "taca": 724
+   }
+  },
+  "deck": {
+   "images": 18498,
+   "objects": 18591,
+   "images_with_no_object": 178,
+   "objects_per_image_mean": 1.005,
+   "objects_per_image_max": 6,
+   "median_object_side_pixels": 358.4,
+   "median_object_share_of_frame": 0.31366,
+   "published_split": {
+    "test": 3116,
+    "train": 14180,
+    "validation": 1202
+   },
+   "classes": {
+    "rui": 2086,
+    "taki": 1736,
+    "aair": 1424,
+    "mrigel": 1416,
+    "pabda": 1362,
+    "katla": 1339,
+    "boal": 1266,
+    "puti": 1242,
+    "shol": 1104,
+    "tara baim": 844,
+    "ilish": 793,
+    "kal baush": 765,
+    "pangas": 742,
+    "koi": 642,
+    "foli": 499,
+    "magur": 454,
+    "deshi puti": 344,
+    "chapila": 337,
+    "telapiya": 196
+   }
+  }
+ },
+ "leakage": {
+  "water": {
+   "report": {
+    "images": 1200,
+    "distinct_photographs": 455,
+    "largest_group": 300,
+    "mean_group_size": 2.637,
+    "groups_crossing_a_split": 31,
+    "images_in_crossing_groups": 759,
+    "bits": 4
+   },
+   "sensitivity": [
+    {
+     "bits": 0,
+     "distinct_photographs": 1152,
+     "groups_crossing_a_split": 16,
+     "images_in_crossing_groups": 34
+    },
+    {
+     "bits": 2,
+     "distinct_photographs": 807,
+     "groups_crossing_a_split": 36,
+     "images_in_crossing_groups": 377
+    },
+    {
+     "bits": 4,
+     "distinct_photographs": 455,
+     "groups_crossing_a_split": 31,
+     "images_in_crossing_groups": 759
+    },
+    {
+     "bits": 6,
+     "distinct_photographs": 222,
+     "groups_crossing_a_split": 25,
+     "images_in_crossing_groups": 991
+    }
+   ],
+   "note": "Grouping is single linkage, so a loose threshold chains slightly different photographs into one group; the strictest row, where two images must hash identically, is the one to read as a count. This project's own splits are cut at two bits and never use the published division."
+  },
+  "deck": {
+   "report": {
+    "images": 18498,
+    "distinct_photographs": 14155,
+    "largest_group": 43,
+    "mean_group_size": 1.307,
+    "groups_crossing_a_split": 957,
+    "images_in_crossing_groups": 3766,
+    "bits": 4
+   },
+   "sensitivity": [
+    {
+     "bits": 0,
+     "distinct_photographs": 17941,
+     "groups_crossing_a_split": 176,
+     "images_in_crossing_groups": 400
+    },
+    {
+     "bits": 2,
+     "distinct_photographs": 16069,
+     "groups_crossing_a_split": 620,
+     "images_in_crossing_groups": 1982
+    },
+    {
+     "bits": 4,
+     "distinct_photographs": 14155,
+     "groups_crossing_a_split": 957,
+     "images_in_crossing_groups": 3766
+    },
+    {
+     "bits": 6,
+     "distinct_photographs": 12138,
+     "groups_crossing_a_split": 1145,
+     "images_in_crossing_groups": 5751
+    }
+   ],
+   "note": "Grouping is single linkage, so a loose threshold chains slightly different photographs into one group; the strictest row, where two images must hash identically, is the one to read as a count. This project's own splits are cut at two bits and never use the published division."
+  }
+ },
+ "counting": {
+  "rows": [
+   {
+    "method": "the training mean",
+    "seed": 0,
+    "images": 180,
+    "count_mae": 7.7388,
+    "count_rmse": 10.5719,
+    "count_bias": 0.8262,
+    "relative_error": 2.4755,
+    "point_precision": 0.0,
+    "point_recall": 0.0,
+    "point_f1": 0.0
+   },
+   {
+    "method": "difference of Gaussians",
+    "seed": 0,
+    "images": 180,
+    "count_mae": 8.6713,
+    "count_rmse": 13.6076,
+    "count_bias": -8.6484,
+    "relative_error": 0.7599,
+    "point_precision": 0.0222,
+    "point_recall": 0.1238,
+    "point_f1": 0.0376
+   },
+   {
+    "method": "the network",
+    "seed": 0,
+    "fitted_peak_floor": 0.9,
+    "images": 180,
+    "count_mae": 3.0628,
+    "count_rmse": 4.5449,
+    "count_bias": -0.7027,
+    "relative_error": 0.5895,
+    "point_precision": 0.4578,
+    "point_recall": 0.3633,
+    "point_f1": 0.4051
+   },
+   {
+    "method": "the labels themselves",
+    "seed": 0,
+    "images": 180,
+    "count_mae": 0.0,
+    "count_rmse": 0.0,
+    "count_bias": 0.0,
+    "relative_error": 0.0,
+    "point_precision": 1.0,
+    "point_recall": 0.9266,
+    "point_f1": 0.9619
+   },
+   {
+    "method": "the training mean",
+    "seed": 1,
+    "images": 180,
+    "count_mae": 9.5222,
+    "count_rmse": 14.9111,
+    "count_bias": -2.3111,
+    "relative_error": 2.1265,
+    "point_precision": 0.0,
+    "point_recall": 0.0,
+    "point_f1": 0.0
+   },
+   {
+    "method": "difference of Gaussians",
+    "seed": 1,
+    "images": 180,
+    "count_mae": 11.2464,
+    "count_rmse": 18.4804,
+    "count_bias": -11.2156,
+    "relative_error": 0.7989,
+    "point_precision": 0.0246,
+    "point_recall": 0.1071,
+    "point_f1": 0.04
+   },
+   {
+    "method": "the network",
+    "seed": 1,
+    "fitted_peak_floor": 0.9,
+    "images": 180,
+    "count_mae": 4.2331,
+    "count_rmse": 6.9252,
+    "count_bias": -1.1854,
+    "relative_error": 0.6617,
+    "point_precision": 0.4704,
+    "point_recall": 0.3576,
+    "point_f1": 0.4063
+   },
+   {
+    "method": "the labels themselves",
+    "seed": 1,
+    "images": 180,
+    "count_mae": 0.0,
+    "count_rmse": 0.0,
+    "count_bias": 0.0,
+    "relative_error": 0.0,
+    "point_precision": 1.0,
+    "point_recall": 0.916,
+    "point_f1": 0.9562
+   },
+   {
+    "method": "the training mean",
+    "seed": 2,
+    "images": 180,
+    "count_mae": 7.6942,
+    "count_rmse": 10.6281,
+    "count_bias": -0.0234,
+    "relative_error": 2.3978,
+    "point_precision": 0.0,
+    "point_recall": 0.0,
+    "point_f1": 0.0
+   },
+   {
+    "method": "difference of Gaussians",
+    "seed": 2,
+    "images": 180,
+    "count_mae": 9.1287,
+    "count_rmse": 13.9563,
+    "count_bias": -9.0988,
+    "relative_error": 0.7742,
+    "point_precision": 0.0214,
+    "point_recall": 0.1137,
+    "point_f1": 0.036
+   },
+   {
+    "method": "the network",
+    "seed": 2,
+    "fitted_peak_floor": 0.9,
+    "images": 180,
+    "count_mae": 3.2588,
+    "count_rmse": 4.9993,
+    "count_bias": -0.1372,
+    "relative_error": 0.5888,
+    "point_precision": 0.4572,
+    "point_recall": 0.3821,
+    "point_f1": 0.4163
+   },
+   {
+    "method": "the labels themselves",
+    "seed": 2,
+    "images": 180,
+    "count_mae": 0.0,
+    "count_rmse": 0.0,
+    "count_bias": 0.0,
+    "relative_error": 0.0,
+    "point_precision": 0.9994,
+    "point_recall": 0.9207,
+    "point_f1": 0.9584
+   }
+  ],
+  "summary": {
+   "means": {
+    "the training mean": {
+     "count_mae": 8.3184,
+     "point_f1": 0.0,
+     "count_bias": -0.5028
+    },
+    "difference of Gaussians": {
+     "count_mae": 9.6821,
+     "point_f1": 0.0379,
+     "count_bias": -9.6543
+    },
+    "the network": {
+     "count_mae": 3.5182,
+     "point_f1": 0.4092,
+     "count_bias": -0.6751
+    },
+    "the labels themselves": {
+     "count_mae": 0.0,
+     "point_f1": 0.9588,
+     "count_bias": 0.0
+    }
+   },
+   "network_beats_every_rule_on_count": true,
+   "count_error_improvement": 4.8002,
+   "point_f1_ceiling": 0.9588,
+   "share_of_ceiling_reached": 0.4268
+  },
+  "history": [
+   {
+    "epoch": 0,
+    "loss": 1.27949,
+    "validation_count_mae": 7.1312,
+    "validation_point_f1": 0.1002,
+    "fitted_peak_floor": 0.8
+   },
+   {
+    "epoch": 1,
+    "loss": 1.10945,
+    "validation_count_mae": 7.6607,
+    "validation_point_f1": 0.2038,
+    "fitted_peak_floor": 0.8
+   },
+   {
+    "epoch": 2,
+    "loss": 1.00985,
+    "validation_count_mae": 18.157,
+    "validation_point_f1": 0.1258,
+    "fitted_peak_floor": 0.1
+   },
+   {
+    "epoch": 3,
+    "loss": 0.97356,
+    "validation_count_mae": 6.5844,
+    "validation_point_f1": 0.1276,
+    "fitted_peak_floor": 0.75
+   },
+   {
+    "epoch": 4,
+    "loss": 0.92178,
+    "validation_count_mae": 8.3016,
+    "validation_point_f1": 0.1322,
+    "fitted_peak_floor": 0.5
+   },
+   {
+    "epoch": 5,
+    "loss": 0.89172,
+    "validation_count_mae": 13.0932,
+    "validation_point_f1": 0.2535,
+    "fitted_peak_floor": 0.95
+   },
+   {
+    "epoch": 6,
+    "loss": 0.87611,
+    "validation_count_mae": 6.4778,
+    "validation_point_f1": 0.2809,
+    "fitted_peak_floor": 0.8
+   },
+   {
+    "epoch": 7,
+    "loss": 0.82872,
+    "validation_count_mae": 7.6897,
+    "validation_point_f1": 0.261,
+    "fitted_peak_floor": 0.95
+   },
+   {
+    "epoch": 8,
+    "loss": 0.8187,
+    "validation_count_mae": 5.5711,
+    "validation_point_f1": 0.3286,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 9,
+    "loss": 0.79835,
+    "validation_count_mae": 5.7226,
+    "validation_point_f1": 0.3303,
+    "fitted_peak_floor": 0.85
+   },
+   {
+    "epoch": 10,
+    "loss": 0.76844,
+    "validation_count_mae": 5.7309,
+    "validation_point_f1": 0.3314,
+    "fitted_peak_floor": 0.8
+   },
+   {
+    "epoch": 11,
+    "loss": 0.76778,
+    "validation_count_mae": 4.7837,
+    "validation_point_f1": 0.3611,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 12,
+    "loss": 0.7477,
+    "validation_count_mae": 6.3763,
+    "validation_point_f1": 0.348,
+    "fitted_peak_floor": 0.75
+   },
+   {
+    "epoch": 13,
+    "loss": 0.73299,
+    "validation_count_mae": 4.8389,
+    "validation_point_f1": 0.3353,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 14,
+    "loss": 0.72218,
+    "validation_count_mae": 5.0926,
+    "validation_point_f1": 0.3875,
+    "fitted_peak_floor": 0.85
+   },
+   {
+    "epoch": 15,
+    "loss": 0.71765,
+    "validation_count_mae": 6.1508,
+    "validation_point_f1": 0.3036,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 16,
+    "loss": 0.70399,
+    "validation_count_mae": 4.5348,
+    "validation_point_f1": 0.3893,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 17,
+    "loss": 0.67832,
+    "validation_count_mae": 5.2775,
+    "validation_point_f1": 0.3849,
+    "fitted_peak_floor": 0.85
+   },
+   {
+    "epoch": 18,
+    "loss": 0.65829,
+    "validation_count_mae": 4.5517,
+    "validation_point_f1": 0.3895,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 19,
+    "loss": 0.65711,
+    "validation_count_mae": 4.3956,
+    "validation_point_f1": 0.4052,
+    "fitted_peak_floor": 0.85
+   },
+   {
+    "epoch": 20,
+    "loss": 0.65194,
+    "validation_count_mae": 4.273,
+    "validation_point_f1": 0.393,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 21,
+    "loss": 0.65235,
+    "validation_count_mae": 4.4567,
+    "validation_point_f1": 0.398,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 22,
+    "loss": 0.65082,
+    "validation_count_mae": 4.2096,
+    "validation_point_f1": 0.4046,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 23,
+    "loss": 0.64511,
+    "validation_count_mae": 4.3728,
+    "validation_point_f1": 0.4075,
+    "fitted_peak_floor": 0.85
+   },
+   {
+    "epoch": 24,
+    "loss": 0.64786,
+    "validation_count_mae": 4.0916,
+    "validation_point_f1": 0.4045,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 25,
+    "loss": 0.63721,
+    "validation_count_mae": 3.9834,
+    "validation_point_f1": 0.4179,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 26,
+    "loss": 0.6369,
+    "validation_count_mae": 3.9698,
+    "validation_point_f1": 0.4153,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 27,
+    "loss": 0.63531,
+    "validation_count_mae": 3.9377,
+    "validation_point_f1": 0.4146,
+    "fitted_peak_floor": 0.9
+   },
+   {
+    "epoch": 28,
+    "loss": 0.62469,
+    "validation_count_mae": 4.3773,
+    "validation_point_f1": 0.4149,
+    "fitted_peak_floor": 0.85
+   },
+   {
+    "epoch": 29,
+    "loss": 0.61962,
+    "validation_count_mae": 3.8596,
+    "validation_point_f1": 0.4118,
+    "fitted_peak_floor": 0.9
+   }
+  ],
+  "parameters": 101982,
+  "cross_domain": {
+   "images": 400,
+   "true_mean_count": 1.015,
+   "predicted_mean_count": 17.545,
+   "mean_absolute_error": 16.534
+  }
+ },
+ "species": {
+  "rows": [
+   {
+    "method": "the commonest species",
+    "seed": 0,
+    "images": 2740,
+    "accuracy": 0.1095,
+    "balanced_accuracy": 0.0526,
+    "worst_class_recall": 0.0,
+    "classes_never_predicted": 18
+   },
+   {
+    "method": "colour and gradient statistics",
+    "seed": 0,
+    "images": 2740,
+    "accuracy": 0.5723,
+    "balanced_accuracy": 0.5682,
+    "worst_class_recall": 0.0698,
+    "classes_never_predicted": 0
+   },
+   {
+    "method": "the network",
+    "seed": 0,
+    "images": 2740,
+    "accuracy": 0.9887,
+    "balanced_accuracy": 0.9865,
+    "worst_class_recall": 0.907,
+    "classes_never_predicted": 0
+   },
+   {
+    "method": "the commonest species",
+    "seed": 1,
+    "images": 2746,
+    "accuracy": 0.1158,
+    "balanced_accuracy": 0.0526,
+    "worst_class_recall": 0.0,
+    "classes_never_predicted": 18
+   },
+   {
+    "method": "colour and gradient statistics",
+    "seed": 1,
+    "images": 2746,
+    "accuracy": 0.5717,
+    "balanced_accuracy": 0.5766,
+    "worst_class_recall": 0.2414,
+    "classes_never_predicted": 0
+   },
+   {
+    "method": "the network",
+    "seed": 1,
+    "images": 2746,
+    "accuracy": 0.9825,
+    "balanced_accuracy": 0.9825,
+    "worst_class_recall": 0.8966,
+    "classes_never_predicted": 0
+   },
+   {
+    "method": "the commonest species",
+    "seed": 2,
+    "images": 2745,
+    "accuracy": 0.1067,
+    "balanced_accuracy": 0.0526,
+    "worst_class_recall": 0.0,
+    "classes_never_predicted": 18
+   },
+   {
+    "method": "colour and gradient statistics",
+    "seed": 2,
+    "images": 2745,
+    "accuracy": 0.565,
+    "balanced_accuracy": 0.5828,
+    "worst_class_recall": 0.1429,
+    "classes_never_predicted": 0
+   },
+   {
+    "method": "the network",
+    "seed": 2,
+    "images": 2745,
+    "accuracy": 0.9829,
+    "balanced_accuracy": 0.9798,
+    "worst_class_recall": 0.8857,
+    "classes_never_predicted": 0
+   }
+  ],
+  "summary": {
+   "means": {
+    "the commonest species": {
+     "accuracy": 0.1107,
+     "balanced_accuracy": 0.0526,
+     "worst_class_recall": 0.0
+    },
+    "colour and gradient statistics": {
+     "accuracy": 0.5697,
+     "balanced_accuracy": 0.5759,
+     "worst_class_recall": 0.1514
+    },
+    "the network": {
+     "accuracy": 0.9847,
+     "balanced_accuracy": 0.9829,
+     "worst_class_recall": 0.8964
+    }
+   },
+   "network_beats_every_rule": true,
+   "balanced_accuracy_improvement": 0.407
+  },
+  "history": [
+   {
+    "epoch": 0,
+    "loss": 1.75945,
+    "validation_accuracy": 0.2895,
+    "validation_balanced_accuracy": 0.3075
+   },
+   {
+    "epoch": 1,
+    "loss": 0.91447,
+    "validation_accuracy": 0.6052,
+    "validation_balanced_accuracy": 0.6527
+   },
+   {
+    "epoch": 2,
+    "loss": 0.59932,
+    "validation_accuracy": 0.6596,
+    "validation_balanced_accuracy": 0.6252
+   },
+   {
+    "epoch": 3,
+    "loss": 0.4258,
+    "validation_accuracy": 0.4962,
+    "validation_balanced_accuracy": 0.5234
+   },
+   {
+    "epoch": 4,
+    "loss": 0.30007,
+    "validation_accuracy": 0.8158,
+    "validation_balanced_accuracy": 0.8246
+   },
+   {
+    "epoch": 5,
+    "loss": 0.22994,
+    "validation_accuracy": 0.7243,
+    "validation_balanced_accuracy": 0.7024
+   },
+   {
+    "epoch": 6,
+    "loss": 0.15866,
+    "validation_accuracy": 0.9121,
+    "validation_balanced_accuracy": 0.8964
+   },
+   {
+    "epoch": 7,
+    "loss": 0.12698,
+    "validation_accuracy": 0.9096,
+    "validation_balanced_accuracy": 0.8858
+   },
+   {
+    "epoch": 8,
+    "loss": 0.09089,
+    "validation_accuracy": 0.935,
+    "validation_balanced_accuracy": 0.9444
+   },
+   {
+    "epoch": 9,
+    "loss": 0.06609,
+    "validation_accuracy": 0.9586,
+    "validation_balanced_accuracy": 0.9464
+   },
+   {
+    "epoch": 10,
+    "loss": 0.05097,
+    "validation_accuracy": 0.9735,
+    "validation_balanced_accuracy": 0.9698
+   },
+   {
+    "epoch": 11,
+    "loss": 0.04275,
+    "validation_accuracy": 0.9775,
+    "validation_balanced_accuracy": 0.983
+   },
+   {
+    "epoch": 12,
+    "loss": 0.03845,
+    "validation_accuracy": 0.9818,
+    "validation_balanced_accuracy": 0.9824
+   },
+   {
+    "epoch": 13,
+    "loss": 0.03177,
+    "validation_accuracy": 0.9837,
+    "validation_balanced_accuracy": 0.9835
+   }
+  ],
+  "parameters": 327839
+ },
+ "weather": {
+  "counting": [
+   {
+    "condition": "clean",
+    "strength": 0,
+    "images": 180,
+    "count_mae": 3.0628,
+    "count_rmse": 4.5449,
+    "count_bias": -0.7027,
+    "relative_error": 0.5895,
+    "point_precision": 0.4578,
+    "point_recall": 0.3633,
+    "point_f1": 0.4051
+   },
+   {
+    "condition": "motion blur",
+    "strength": 5,
+    "why": "the vessel pitches while the shutter is open",
+    "images": 180,
+    "count_mae": 4.2701,
+    "count_rmse": 6.5927,
+    "count_bias": -1.1512,
+    "relative_error": 0.9135,
+    "point_precision": 0.352,
+    "point_recall": 0.2876,
+    "point_f1": 0.3165
+   },
+   {
+    "condition": "motion blur",
+    "strength": 11,
+    "why": "the same, in a heavier sea",
+    "images": 180,
+    "count_mae": 6.2235,
+    "count_rmse": 9.9525,
+    "count_bias": -3.5336,
+    "relative_error": 0.9867,
+    "point_precision": 0.2487,
+    "point_recall": 0.1408,
+    "point_f1": 0.1798
+   },
+   {
+    "condition": "low light",
+    "strength": 0.45,
+    "why": "dusk, or a hold lit by one working lamp",
+    "images": 180,
+    "count_mae": 8.3785,
+    "count_rmse": 13.3155,
+    "count_bias": -8.3512,
+    "relative_error": 0.6977,
+    "point_precision": 0.4923,
+    "point_recall": 0.0188,
+    "point_f1": 0.0362
+   },
+   {
+    "condition": "low light",
+    "strength": 0.22,
+    "why": "night work on deck",
+    "images": 180,
+    "count_mae": 8.1336,
+    "count_rmse": 13.2394,
+    "count_bias": -7.9843,
+    "relative_error": 0.672,
+    "point_precision": 0.0,
+    "point_recall": 0.0,
+    "point_f1": 0.0
+   },
+   {
+    "condition": "green water",
+    "strength": 0.3,
+    "why": "coastal water colours everything it is seen through",
+    "images": 180,
+    "count_mae": 7.8737,
+    "count_rmse": 10.6658,
+    "count_bias": -0.933,
+    "relative_error": 2.4715,
+    "point_precision": 0.3291,
+    "point_recall": 0.1356,
+    "point_f1": 0.192
+   },
+   {
+    "condition": "green water",
+    "strength": 0.55,
+    "why": "the same, in turbid water",
+    "images": 180,
+    "count_mae": 15.0007,
+    "count_rmse": 20.4138,
+    "count_bias": 7.5735,
+    "relative_error": 6.9028,
+    "point_precision": 0.0821,
+    "point_recall": 0.0534,
+    "point_f1": 0.0647
+   },
+   {
+    "condition": "spray on the lens",
+    "strength": 0.4,
+    "why": "salt water lands on the housing and is not wiped",
+    "images": 180,
+    "count_mae": 6.9692,
+    "count_rmse": 8.3232,
+    "count_bias": 6.1513,
+    "relative_error": 2.0433,
+    "point_precision": 0.2189,
+    "point_recall": 0.3445,
+    "point_f1": 0.2677
+   },
+   {
+    "condition": "spray on the lens",
+    "strength": 0.9,
+    "why": "the same, after an hour of it",
+    "images": 180,
+    "count_mae": 15.3652,
+    "count_rmse": 16.9783,
+    "count_bias": 14.9833,
+    "relative_error": 4.4311,
+    "point_precision": 0.1314,
+    "point_recall": 0.3146,
+    "point_f1": 0.1853
+   },
+   {
+    "condition": "heavy compression",
+    "strength": 30,
+    "why": "the frame is squeezed to fit a narrow link",
+    "images": 180,
+    "count_mae": 4.7002,
+    "count_rmse": 6.6887,
+    "count_bias": 2.1977,
+    "relative_error": 1.4268,
+    "point_precision": 0.3124,
+    "point_recall": 0.3151,
+    "point_f1": 0.3138
+   },
+   {
+    "condition": "heavy compression",
+    "strength": 12,
+    "why": "the same, on the narrowest link the company sells",
+    "images": 180,
+    "count_mae": 9.1509,
+    "count_rmse": 11.175,
+    "count_bias": 7.2466,
+    "relative_error": 3.1937,
+    "point_precision": 0.1817,
+    "point_recall": 0.27,
+    "point_f1": 0.2172
+   }
+  ],
+  "species": [
+   {
+    "condition": "clean",
+    "strength": 0,
+    "images": 2740,
+    "accuracy": 0.9887,
+    "balanced_accuracy": 0.9865,
+    "worst_class_recall": 0.907,
+    "classes_never_predicted": 0
+   },
+   {
+    "condition": "motion blur",
+    "strength": 5,
+    "why": "the vessel pitches while the shutter is open",
+    "images": 2740,
+    "accuracy": 0.8526,
+    "balanced_accuracy": 0.8353,
+    "worst_class_recall": 0.4791,
+    "classes_never_predicted": 0
+   },
+   {
+    "condition": "motion blur",
+    "strength": 11,
+    "why": "the same, in a heavier sea",
+    "images": 2740,
+    "accuracy": 0.6157,
+    "balanced_accuracy": 0.5808,
+    "worst_class_recall": 0.1364,
+    "classes_never_predicted": 0
+   },
+   {
+    "condition": "low light",
+    "strength": 0.45,
+    "why": "dusk, or a hold lit by one working lamp",
+    "images": 2740,
+    "accuracy": 0.0766,
+    "balanced_accuracy": 0.1139,
+    "worst_class_recall": 0.0,
+    "classes_never_predicted": 7
+   },
+   {
+    "condition": "low light",
+    "strength": 0.22,
+    "why": "night work on deck",
+    "images": 2740,
+    "accuracy": 0.0799,
+    "balanced_accuracy": 0.0861,
+    "worst_class_recall": 0.0,
+    "classes_never_predicted": 13
+   },
+   {
+    "condition": "green water",
+    "strength": 0.3,
+    "why": "coastal water colours everything it is seen through",
+    "images": 2740,
+    "accuracy": 0.1259,
+    "balanced_accuracy": 0.1285,
+    "worst_class_recall": 0.0,
+    "classes_never_predicted": 8
+   },
+   {
+    "condition": "green water",
+    "strength": 0.55,
+    "why": "the same, in turbid water",
+    "images": 2740,
+    "accuracy": 0.0653,
+    "balanced_accuracy": 0.0449,
+    "worst_class_recall": 0.0,
+    "classes_never_predicted": 12
+   },
+   {
+    "condition": "spray on the lens",
+    "strength": 0.4,
+    "why": "salt water lands on the housing and is not wiped",
+    "images": 2740,
+    "accuracy": 0.9818,
+    "balanced_accuracy": 0.9801,
+    "worst_class_recall": 0.9302,
+    "classes_never_predicted": 0
+   },
+   {
+    "condition": "spray on the lens",
+    "strength": 0.9,
+    "why": "the same, after an hour of it",
+    "images": 2740,
+    "accuracy": 0.9464,
+    "balanced_accuracy": 0.9477,
+    "worst_class_recall": 0.8906,
+    "classes_never_predicted": 0
+   },
+   {
+    "condition": "heavy compression",
+    "strength": 30,
+    "why": "the frame is squeezed to fit a narrow link",
+    "images": 2740,
+    "accuracy": 0.9522,
+    "balanced_accuracy": 0.951,
+    "worst_class_recall": 0.7748,
+    "classes_never_predicted": 0
+   },
+   {
+    "condition": "heavy compression",
+    "strength": 12,
+    "why": "the same, on the narrowest link the company sells",
+    "images": 2740,
+    "accuracy": 0.8522,
+    "balanced_accuracy": 0.8352,
+    "worst_class_recall": 0.5225,
+    "classes_never_predicted": 0
+   }
+  ],
+  "trained_through_it": {
+   "rows": [
+    {
+     "condition": "clean",
+     "strength": 0,
+     "images": 180,
+     "count_mae": 4.2169,
+     "count_rmse": 6.6475,
+     "count_bias": -1.0569,
+     "relative_error": 0.7828,
+     "point_precision": 0.4103,
+     "point_recall": 0.2576,
+     "point_f1": 0.3165
+    },
+    {
+     "condition": "motion blur",
+     "strength": 5,
+     "why": "the vessel pitches while the shutter is open",
+     "images": 180,
+     "count_mae": 5.3657,
+     "count_rmse": 8.6894,
+     "count_bias": -3.2696,
+     "relative_error": 0.8398,
+     "point_precision": 0.3512,
+     "point_recall": 0.2113,
+     "point_f1": 0.2638
+    },
+    {
+     "condition": "motion blur",
+     "strength": 11,
+     "why": "the same, in a heavier sea",
+     "images": 180,
+     "count_mae": 6.6814,
+     "count_rmse": 10.949,
+     "count_bias": -5.0832,
+     "relative_error": 0.8424,
+     "point_precision": 0.2835,
+     "point_recall": 0.1203,
+     "point_f1": 0.1689
+    },
+    {
+     "condition": "low light",
+     "strength": 0.45,
+     "why": "dusk, or a hold lit by one working lamp",
+     "images": 180,
+     "count_mae": 7.4504,
+     "count_rmse": 12.4979,
+     "count_bias": -7.0337,
+     "relative_error": 0.6575,
+     "point_precision": 0.5714,
+     "point_recall": 0.0305,
+     "point_f1": 0.0579
+    },
+    {
+     "condition": "low light",
+     "strength": 0.22,
+     "why": "night work on deck",
+     "images": 180,
+     "count_mae": 7.2974,
+     "count_rmse": 12.2025,
+     "count_bias": -6.1234,
+     "relative_error": 0.862,
+     "point_precision": 0.0,
+     "point_recall": 0.0,
+     "point_f1": 0.0
+    },
+    {
+     "condition": "green water",
+     "strength": 0.3,
+     "why": "coastal water colours everything it is seen through",
+     "images": 180,
+     "count_mae": 5.6402,
+     "count_rmse": 9.2181,
+     "count_bias": -3.6131,
+     "relative_error": 0.8846,
+     "point_precision": 0.5088,
+     "point_recall": 0.169,
+     "point_f1": 0.2537
+    },
+    {
+     "condition": "green water",
+     "strength": 0.55,
+     "why": "the same, in turbid water",
+     "images": 180,
+     "count_mae": 8.8786,
+     "count_rmse": 12.3541,
+     "count_bias": -3.2421,
+     "relative_error": 2.267,
+     "point_precision": 0.5297,
+     "point_recall": 0.0628,
+     "point_f1": 0.1123
+    },
+    {
+     "condition": "spray on the lens",
+     "strength": 0.4,
+     "why": "salt water lands on the housing and is not wiped",
+     "images": 180,
+     "count_mae": 4.6536,
+     "count_rmse": 6.7257,
+     "count_bias": 0.4849,
+     "relative_error": 1.1196,
+     "point_precision": 0.3067,
+     "point_recall": 0.2406,
+     "point_f1": 0.2696
+    },
+    {
+     "condition": "spray on the lens",
+     "strength": 0.9,
+     "why": "the same, after an hour of it",
+     "images": 180,
+     "count_mae": 5.8672,
+     "count_rmse": 7.7037,
+     "count_bias": 2.7736,
+     "relative_error": 1.7018,
+     "point_precision": 0.2224,
+     "point_recall": 0.2218,
+     "point_f1": 0.2221
+    },
+    {
+     "condition": "heavy compression",
+     "strength": 30,
+     "why": "the frame is squeezed to fit a narrow link",
+     "images": 180,
+     "count_mae": 4.5926,
+     "count_rmse": 7.2372,
+     "count_bias": -0.8062,
+     "relative_error": 0.9265,
+     "point_precision": 0.3839,
+     "point_recall": 0.2494,
+     "point_f1": 0.3024
+    },
+    {
+     "condition": "heavy compression",
+     "strength": 12,
+     "why": "the same, on the narrowest link the company sells",
+     "images": 180,
+     "count_mae": 5.1339,
+     "count_rmse": 7.6277,
+     "count_bias": 0.1957,
+     "relative_error": 1.2734,
+     "point_precision": 0.2919,
+     "point_recall": 0.2136,
+     "point_f1": 0.2467
+    }
+   ],
+   "history": [
+    {
+     "epoch": 0,
+     "loss": 1.30682,
+     "validation_count_mae": 7.0179,
+     "validation_point_f1": 0.1115,
+     "fitted_peak_floor": 0.7
+    },
+    {
+     "epoch": 1,
+     "loss": 1.17686,
+     "validation_count_mae": 8.1793,
+     "validation_point_f1": 0.0336,
+     "fitted_peak_floor": 0.1
+    },
+    {
+     "epoch": 2,
+     "loss": 1.13148,
+     "validation_count_mae": 12.4505,
+     "validation_point_f1": 0.1616,
+     "fitted_peak_floor": 0.8
+    },
+    {
+     "epoch": 3,
+     "loss": 1.09569,
+     "validation_count_mae": 8.5513,
+     "validation_point_f1": 0.1682,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 4,
+     "loss": 1.08021,
+     "validation_count_mae": 7.4864,
+     "validation_point_f1": 0.1947,
+     "fitted_peak_floor": 0.8
+    },
+    {
+     "epoch": 5,
+     "loss": 1.0363,
+     "validation_count_mae": 6.4162,
+     "validation_point_f1": 0.2236,
+     "fitted_peak_floor": 0.75
+    },
+    {
+     "epoch": 6,
+     "loss": 1.03024,
+     "validation_count_mae": 7.7237,
+     "validation_point_f1": 0.233,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 7,
+     "loss": 0.99654,
+     "validation_count_mae": 8.2242,
+     "validation_point_f1": 0.217,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 8,
+     "loss": 0.97867,
+     "validation_count_mae": 7.0374,
+     "validation_point_f1": 0.2627,
+     "fitted_peak_floor": 0.85
+    },
+    {
+     "epoch": 9,
+     "loss": 0.96987,
+     "validation_count_mae": 6.0008,
+     "validation_point_f1": 0.2842,
+     "fitted_peak_floor": 0.75
+    },
+    {
+     "epoch": 10,
+     "loss": 0.94605,
+     "validation_count_mae": 6.708,
+     "validation_point_f1": 0.2303,
+     "fitted_peak_floor": 0.85
+    },
+    {
+     "epoch": 11,
+     "loss": 0.94204,
+     "validation_count_mae": 5.8826,
+     "validation_point_f1": 0.2776,
+     "fitted_peak_floor": 0.85
+    },
+    {
+     "epoch": 12,
+     "loss": 0.94024,
+     "validation_count_mae": 5.5516,
+     "validation_point_f1": 0.3028,
+     "fitted_peak_floor": 0.8
+    },
+    {
+     "epoch": 13,
+     "loss": 0.92557,
+     "validation_count_mae": 7.6718,
+     "validation_point_f1": 0.264,
+     "fitted_peak_floor": 0.85
+    },
+    {
+     "epoch": 14,
+     "loss": 0.91982,
+     "validation_count_mae": 5.596,
+     "validation_point_f1": 0.3174,
+     "fitted_peak_floor": 0.85
+    },
+    {
+     "epoch": 15,
+     "loss": 0.88782,
+     "validation_count_mae": 12.6042,
+     "validation_point_f1": 0.3147,
+     "fitted_peak_floor": 0.95
+    },
+    {
+     "epoch": 16,
+     "loss": 0.89072,
+     "validation_count_mae": 5.0128,
+     "validation_point_f1": 0.3485,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 17,
+     "loss": 0.87464,
+     "validation_count_mae": 5.8481,
+     "validation_point_f1": 0.3233,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 18,
+     "loss": 0.85989,
+     "validation_count_mae": 5.887,
+     "validation_point_f1": 0.3234,
+     "fitted_peak_floor": 0.95
+    },
+    {
+     "epoch": 19,
+     "loss": 0.86573,
+     "validation_count_mae": 5.6273,
+     "validation_point_f1": 0.3264,
+     "fitted_peak_floor": 0.85
+    },
+    {
+     "epoch": 20,
+     "loss": 0.85211,
+     "validation_count_mae": 5.519,
+     "validation_point_f1": 0.3322,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 21,
+     "loss": 0.84054,
+     "validation_count_mae": 5.5478,
+     "validation_point_f1": 0.3632,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 22,
+     "loss": 0.83519,
+     "validation_count_mae": 5.9606,
+     "validation_point_f1": 0.3522,
+     "fitted_peak_floor": 0.95
+    },
+    {
+     "epoch": 23,
+     "loss": 0.835,
+     "validation_count_mae": 5.5155,
+     "validation_point_f1": 0.3557,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 24,
+     "loss": 0.83565,
+     "validation_count_mae": 6.2154,
+     "validation_point_f1": 0.3637,
+     "fitted_peak_floor": 0.9
+    },
+    {
+     "epoch": 25,
+     "loss": 0.81808,
+     "validation_count_mae": 5.6676,
+     "validation_point_f1": 0.351,
+     "fitted_peak_floor": 0.95
+    },
+    {
+     "epoch": 26,
+     "loss": 0.8224,
+     "validation_count_mae": 5.398,
+     "validation_point_f1": 0.3565,
+     "fitted_peak_floor": 0.95
+    },
+    {
+     "epoch": 27,
+     "loss": 0.81626,
+     "validation_count_mae": 7.3802,
+     "validation_point_f1": 0.3553,
+     "fitted_peak_floor": 0.95
+    },
+    {
+     "epoch": 28,
+     "loss": 0.81941,
+     "validation_count_mae": 7.8431,
+     "validation_point_f1": 0.3509,
+     "fitted_peak_floor": 0.95
+    },
+    {
+     "epoch": 29,
+     "loss": 0.82594,
+     "validation_count_mae": 7.2058,
+     "validation_point_f1": 0.3469,
+     "fitted_peak_floor": 0.95
+    }
+   ]
+  }
+ },
+ "edge": {
+  "counting": [
+   {
+    "variant": "trained model",
+    "parameters": 101982,
+    "megabytes": 0.4636,
+    "milliseconds_per_frame": 14.343,
+    "threads": 1,
+    "backend": "x86",
+    "note": "",
+    "images": 180,
+    "count_mae": 3.0628,
+    "count_rmse": 4.5449,
+    "count_bias": -0.7027,
+    "relative_error": 0.5895,
+    "point_precision": 0.4578,
+    "point_recall": 0.3633,
+    "point_f1": 0.4051,
+    "task": "counting"
+   },
+   {
+    "variant": "int8",
+    "parameters": 0,
+    "megabytes": 0.1413,
+    "milliseconds_per_frame": 13.933,
+    "threads": 1,
+    "backend": "x86",
+    "note": "",
+    "images": 180,
+    "count_mae": 3.1638,
+    "count_rmse": 4.722,
+    "count_bias": -1.2102,
+    "relative_error": 0.5816,
+    "point_precision": 0.4606,
+    "point_recall": 0.3633,
+    "point_f1": 0.4062,
+    "task": "counting"
+   },
+   {
+    "variant": "pruned",
+    "parameters": 36998,
+    "megabytes": 0.2035,
+    "milliseconds_per_frame": 6.685,
+    "threads": 1,
+    "backend": "x86",
+    "note": "",
+    "images": 180,
+    "count_mae": 3.4681,
+    "count_rmse": 5.4384,
+    "count_bias": -1.4058,
+    "relative_error": 0.5802,
+    "point_precision": 0.4361,
+    "point_recall": 0.3944,
+    "point_f1": 0.4142,
+    "task": "counting"
+   },
+   {
+    "variant": "half resolution",
+    "parameters": 101982,
+    "megabytes": 0.4636,
+    "milliseconds_per_frame": 4.234,
+    "threads": 1,
+    "backend": "x86",
+    "note": "the same weights, fed half-size frames",
+    "images": 180,
+    "count_mae": 6.8562,
+    "count_rmse": 9.1994,
+    "count_bias": 5.1598,
+    "relative_error": 1.3369,
+    "point_precision": 0.2702,
+    "point_recall": 0.0804,
+    "point_f1": 0.1239,
+    "task": "counting"
+   }
+  ],
+  "species": [
+   {
+    "variant": "trained model",
+    "parameters": 327839,
+    "megabytes": 1.3684,
+    "milliseconds_per_frame": 3.041,
+    "threads": 1,
+    "backend": "x86",
+    "note": "",
+    "images": 2740,
+    "accuracy": 0.9887,
+    "balanced_accuracy": 0.9865,
+    "worst_class_recall": 0.907,
+    "classes_never_predicted": 0,
+    "task": "species"
+   },
+   {
+    "variant": "int8",
+    "parameters": 0,
+    "megabytes": 0.3657,
+    "milliseconds_per_frame": 5.052,
+    "threads": 1,
+    "backend": "x86",
+    "note": "",
+    "images": 2740,
+    "accuracy": 0.988,
+    "balanced_accuracy": 0.9851,
+    "worst_class_recall": 0.8837,
+    "classes_never_predicted": 0,
+    "task": "species"
+   },
+   {
+    "variant": "pruned",
+    "parameters": 118951,
+    "megabytes": 0.5316,
+    "milliseconds_per_frame": 1.794,
+    "threads": 1,
+    "backend": "x86",
+    "note": "",
+    "images": 2740,
+    "accuracy": 0.9646,
+    "balanced_accuracy": 0.9492,
+    "worst_class_recall": 0.6977,
+    "classes_never_predicted": 0,
+    "task": "species"
+   },
+   {
+    "variant": "distilled",
+    "parameters": 100130,
+    "megabytes": 0.4559,
+    "milliseconds_per_frame": 1.777,
+    "threads": 1,
+    "backend": "x86",
+    "note": "",
+    "images": 2740,
+    "accuracy": 0.9212,
+    "balanced_accuracy": 0.899,
+    "worst_class_recall": 0.2558,
+    "classes_never_predicted": 0,
+    "task": "species"
+   },
+   {
+    "variant": "half resolution",
+    "parameters": 327839,
+    "megabytes": 1.3684,
+    "milliseconds_per_frame": 1.181,
+    "threads": 1,
+    "backend": "x86",
+    "note": "the same weights, fed half-size frames",
+    "images": 2740,
+    "accuracy": 0.5438,
+    "balanced_accuracy": 0.591,
+    "worst_class_recall": 0.1641,
+    "classes_never_predicted": 0,
+    "task": "species"
+   }
+  ],
+  "fragility": [
+   {
+    "variant": "trained model",
+    "condition": "motion blur (5)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.8309,
+    "lost": 0.1551,
+    "retained": 0.8427
+   },
+   {
+    "variant": "trained model",
+    "condition": "motion blur (11)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.5583,
+    "lost": 0.4277,
+    "retained": 0.5662
+   },
+   {
+    "variant": "trained model",
+    "condition": "low light (0.45)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.1311,
+    "lost": 0.8549,
+    "retained": 0.133
+   },
+   {
+    "variant": "trained model",
+    "condition": "low light (0.22)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.0909,
+    "lost": 0.8951,
+    "retained": 0.0922
+   },
+   {
+    "variant": "trained model",
+    "condition": "green water (0.3)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.1315,
+    "lost": 0.8545,
+    "retained": 0.1334
+   },
+   {
+    "variant": "trained model",
+    "condition": "green water (0.55)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.0479,
+    "lost": 0.9381,
+    "retained": 0.0486
+   },
+   {
+    "variant": "trained model",
+    "condition": "spray on the lens (0.4)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.9777,
+    "lost": 0.0083,
+    "retained": 0.9916
+   },
+   {
+    "variant": "trained model",
+    "condition": "spray on the lens (0.9)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.9529,
+    "lost": 0.0331,
+    "retained": 0.9664
+   },
+   {
+    "variant": "trained model",
+    "condition": "heavy compression (30)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.953,
+    "lost": 0.033,
+    "retained": 0.9665
+   },
+   {
+    "variant": "trained model",
+    "condition": "heavy compression (12)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.8447,
+    "lost": 0.1413,
+    "retained": 0.8567
+   },
+   {
+    "variant": "int8",
+    "condition": "motion blur (5)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.8083,
+    "lost": 0.1777,
+    "retained": 0.8198
+   },
+   {
+    "variant": "int8",
+    "condition": "motion blur (11)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.5319,
+    "lost": 0.4541,
+    "retained": 0.5395
+   },
+   {
+    "variant": "int8",
+    "condition": "low light (0.45)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.1271,
+    "lost": 0.8589,
+    "retained": 0.1289
+   },
+   {
+    "variant": "int8",
+    "condition": "low light (0.22)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.0909,
+    "lost": 0.8951,
+    "retained": 0.0922
+   },
+   {
+    "variant": "int8",
+    "condition": "green water (0.3)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.1265,
+    "lost": 0.8595,
+    "retained": 0.1283
+   },
+   {
+    "variant": "int8",
+    "condition": "green water (0.55)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.0529,
+    "lost": 0.9331,
+    "retained": 0.0537
+   },
+   {
+    "variant": "int8",
+    "condition": "spray on the lens (0.4)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.9792,
+    "lost": 0.0068,
+    "retained": 0.9931
+   },
+   {
+    "variant": "int8",
+    "condition": "spray on the lens (0.9)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.9495,
+    "lost": 0.0365,
+    "retained": 0.963
+   },
+   {
+    "variant": "int8",
+    "condition": "heavy compression (30)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.953,
+    "lost": 0.033,
+    "retained": 0.9665
+   },
+   {
+    "variant": "int8",
+    "condition": "heavy compression (12)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.986,
+    "degraded_balanced_accuracy": 0.8225,
+    "lost": 0.1635,
+    "retained": 0.8342
+   },
+   {
+    "variant": "pruned",
+    "condition": "motion blur (5)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.7301,
+    "lost": 0.2279,
+    "retained": 0.7621
+   },
+   {
+    "variant": "pruned",
+    "condition": "motion blur (11)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.4661,
+    "lost": 0.4919,
+    "retained": 0.4865
+   },
+   {
+    "variant": "pruned",
+    "condition": "low light (0.45)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.1159,
+    "lost": 0.8421,
+    "retained": 0.121
+   },
+   {
+    "variant": "pruned",
+    "condition": "low light (0.22)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.0934,
+    "lost": 0.8646,
+    "retained": 0.0975
+   },
+   {
+    "variant": "pruned",
+    "condition": "green water (0.3)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.1378,
+    "lost": 0.8202,
+    "retained": 0.1438
+   },
+   {
+    "variant": "pruned",
+    "condition": "green water (0.55)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.0731,
+    "lost": 0.8849,
+    "retained": 0.0763
+   },
+   {
+    "variant": "pruned",
+    "condition": "spray on the lens (0.4)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.9452,
+    "lost": 0.0128,
+    "retained": 0.9866
+   },
+   {
+    "variant": "pruned",
+    "condition": "spray on the lens (0.9)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.873,
+    "lost": 0.085,
+    "retained": 0.9113
+   },
+   {
+    "variant": "pruned",
+    "condition": "heavy compression (30)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.9194,
+    "lost": 0.0386,
+    "retained": 0.9597
+   },
+   {
+    "variant": "pruned",
+    "condition": "heavy compression (12)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.958,
+    "degraded_balanced_accuracy": 0.7838,
+    "lost": 0.1742,
+    "retained": 0.8182
+   },
+   {
+    "variant": "distilled",
+    "condition": "motion blur (5)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.6809,
+    "lost": 0.2134,
+    "retained": 0.7614
+   },
+   {
+    "variant": "distilled",
+    "condition": "motion blur (11)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.4809,
+    "lost": 0.4134,
+    "retained": 0.5377
+   },
+   {
+    "variant": "distilled",
+    "condition": "low light (0.45)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.0942,
+    "lost": 0.8001,
+    "retained": 0.1053
+   },
+   {
+    "variant": "distilled",
+    "condition": "low light (0.22)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.0526,
+    "lost": 0.8417,
+    "retained": 0.0588
+   },
+   {
+    "variant": "distilled",
+    "condition": "green water (0.3)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.1533,
+    "lost": 0.741,
+    "retained": 0.1714
+   },
+   {
+    "variant": "distilled",
+    "condition": "green water (0.55)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.0957,
+    "lost": 0.7986,
+    "retained": 0.107
+   },
+   {
+    "variant": "distilled",
+    "condition": "spray on the lens (0.4)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.8902,
+    "lost": 0.0041,
+    "retained": 0.9954
+   },
+   {
+    "variant": "distilled",
+    "condition": "spray on the lens (0.9)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.835,
+    "lost": 0.0593,
+    "retained": 0.9337
+   },
+   {
+    "variant": "distilled",
+    "condition": "heavy compression (30)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.863,
+    "lost": 0.0313,
+    "retained": 0.965
+   },
+   {
+    "variant": "distilled",
+    "condition": "heavy compression (12)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.8943,
+    "degraded_balanced_accuracy": 0.7671,
+    "lost": 0.1272,
+    "retained": 0.8578
+   },
+   {
+    "variant": "half resolution",
+    "condition": "motion blur (5)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.6329,
+    "lost": -0.047,
+    "retained": 1.0802
+   },
+   {
+    "variant": "half resolution",
+    "condition": "motion blur (11)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.5297,
+    "lost": 0.0562,
+    "retained": 0.9041
+   },
+   {
+    "variant": "half resolution",
+    "condition": "low light (0.45)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.1161,
+    "lost": 0.4698,
+    "retained": 0.1982
+   },
+   {
+    "variant": "half resolution",
+    "condition": "low light (0.22)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.1046,
+    "lost": 0.4813,
+    "retained": 0.1785
+   },
+   {
+    "variant": "half resolution",
+    "condition": "green water (0.3)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.1233,
+    "lost": 0.4626,
+    "retained": 0.2104
+   },
+   {
+    "variant": "half resolution",
+    "condition": "green water (0.55)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.0697,
+    "lost": 0.5162,
+    "retained": 0.119
+   },
+   {
+    "variant": "half resolution",
+    "condition": "spray on the lens (0.4)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.5715,
+    "lost": 0.0144,
+    "retained": 0.9754
+   },
+   {
+    "variant": "half resolution",
+    "condition": "spray on the lens (0.9)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.5514,
+    "lost": 0.0345,
+    "retained": 0.9411
+   },
+   {
+    "variant": "half resolution",
+    "condition": "heavy compression (30)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.5858,
+    "lost": 0.0001,
+    "retained": 0.9998
+   },
+   {
+    "variant": "half resolution",
+    "condition": "heavy compression (12)",
+    "images": 800,
+    "clean_balanced_accuracy": 0.5859,
+    "degraded_balanced_accuracy": 0.5226,
+    "lost": 0.0633,
+    "retained": 0.892
+   }
+  ],
+  "summary": {
+   "counting": {
+    "entries": [
+     {
+      "variant": "trained model",
+      "megabytes": 0.4636,
+      "milliseconds_per_frame": 14.343,
+      "count_mae": 3.0628,
+      "size_against_trained": 1.0,
+      "speed_against_trained": 1.0
+     },
+     {
+      "variant": "int8",
+      "megabytes": 0.1413,
+      "milliseconds_per_frame": 13.933,
+      "count_mae": 3.1638,
+      "size_against_trained": 0.305,
+      "speed_against_trained": 1.029
+     },
+     {
+      "variant": "pruned",
+      "megabytes": 0.2035,
+      "milliseconds_per_frame": 6.685,
+      "count_mae": 3.4681,
+      "size_against_trained": 0.439,
+      "speed_against_trained": 2.146
+     },
+     {
+      "variant": "half resolution",
+      "megabytes": 0.4636,
+      "milliseconds_per_frame": 4.234,
+      "count_mae": 6.8562,
+      "size_against_trained": 1.0,
+      "speed_against_trained": 3.388
+     }
+    ],
+    "smallest": "int8",
+    "fastest": "half resolution",
+    "most_accurate": "trained model",
+    "quantisation_is_faster": true
+   },
+   "species": {
+    "entries": [
+     {
+      "variant": "trained model",
+      "megabytes": 1.3684,
+      "milliseconds_per_frame": 3.041,
+      "balanced_accuracy": 0.9865,
+      "size_against_trained": 1.0,
+      "speed_against_trained": 1.0
+     },
+     {
+      "variant": "int8",
+      "megabytes": 0.3657,
+      "milliseconds_per_frame": 5.052,
+      "balanced_accuracy": 0.9851,
+      "size_against_trained": 0.267,
+      "speed_against_trained": 0.602
+     },
+     {
+      "variant": "pruned",
+      "megabytes": 0.5316,
+      "milliseconds_per_frame": 1.794,
+      "balanced_accuracy": 0.9492,
+      "size_against_trained": 0.388,
+      "speed_against_trained": 1.695
+     },
+     {
+      "variant": "distilled",
+      "megabytes": 0.4559,
+      "milliseconds_per_frame": 1.777,
+      "balanced_accuracy": 0.899,
+      "size_against_trained": 0.333,
+      "speed_against_trained": 1.711
+     },
+     {
+      "variant": "half resolution",
+      "megabytes": 1.3684,
+      "milliseconds_per_frame": 1.181,
+      "balanced_accuracy": 0.591,
+      "size_against_trained": 1.0,
+      "speed_against_trained": 2.575
+     }
+    ],
+    "smallest": "int8",
+    "fastest": "half resolution",
+    "most_accurate": "trained model",
+    "quantisation_is_faster": false
+   },
+   "fragility": {
+    "trained model": {
+     "clean_balanced_accuracy": 0.986,
+     "mean_balanced_accuracy_lost": 0.4341,
+     "worst_condition_lost": 0.9381,
+     "mean_share_retained": 0.5597,
+     "worst_share_retained": 0.0486
+    },
+    "int8": {
+     "clean_balanced_accuracy": 0.986,
+     "mean_balanced_accuracy_lost": 0.4418,
+     "worst_condition_lost": 0.9331,
+     "mean_share_retained": 0.5519,
+     "worst_share_retained": 0.0537
+    },
+    "pruned": {
+     "clean_balanced_accuracy": 0.958,
+     "mean_balanced_accuracy_lost": 0.4442,
+     "worst_condition_lost": 0.8849,
+     "mean_share_retained": 0.5363,
+     "worst_share_retained": 0.0763
+    },
+    "distilled": {
+     "clean_balanced_accuracy": 0.8943,
+     "mean_balanced_accuracy_lost": 0.403,
+     "worst_condition_lost": 0.8417,
+     "mean_share_retained": 0.5494,
+     "worst_share_retained": 0.0588
+    },
+    "half resolution": {
+     "clean_balanced_accuracy": 0.5859,
+     "mean_balanced_accuracy_lost": 0.2051,
+     "worst_condition_lost": 0.5162,
+     "mean_share_retained": 0.6499,
+     "worst_share_retained": 0.119
+    }
+   },
+   "fragility_verdict": {
+    "margin_treated_as_meaningful": 0.02,
+    "trained_model_mean_share_retained": 0.5597,
+    "variants_measurably_more_fragile": {
+     "pruned": 0.0234
+    },
+    "reduction_increases_fragility": true,
+    "note": "Ranked by the share of clean performance still standing. Ranking by absolute loss instead would put the weakest variant first, because a model that scores little on clean frames has little left to lose."
+   }
+  }
+ },
+ "bandwidth": {
+  "frame": {
+   "frames_measured": 180,
+   "quality": 75,
+   "median_bytes": 15303.5,
+   "mean_bytes": 15938.933333333332,
+   "largest_bytes": 21476.0
+  },
+  "record": {
+   "bytes": 113,
+   "example": {
+    "t": "2027-03-14T08:21:07Z",
+    "vessel": "GY-1184",
+    "n": 12,
+    "species": "mrigel",
+    "confidence": 0.87,
+    "box": [
+     312,
+     190,
+     74,
+     51
+    ]
+   }
+  },
+  "architectures": [
+   {
+    "name": "send every frame ashore",
+    "megabytes_per_day": 661.111,
+    "megabytes_per_year": 119000.0,
+    "what_is_sent": "a JPEG of every frame, analysed on land"
+   },
+   {
+    "name": "send a clip when something happens",
+    "megabytes_per_day": 661.111,
+    "megabytes_per_year": 119000.0,
+    "what_is_sent": "10 seconds of frames per trigger, analysed on land"
+   },
+   {
+    "name": "analyse on the vessel, send the result",
+    "megabytes_per_day": 0.97632,
+    "megabytes_per_year": 175.738,
+    "what_is_sent": "one short record per detection"
+   }
+  ],
+  "sweep": [
+   {
+    "share_of_frames_with_fish": 0.01,
+    "send every frame ashore": 661.111,
+    "send a clip when something happens": 66.111,
+    "analyse on the vessel, send the result": 0.04882,
+    "saving_against_streaming": 13541.8
+   },
+   {
+    "share_of_frames_with_fish": 0.05,
+    "send every frame ashore": 661.111,
+    "send a clip when something happens": 330.556,
+    "analyse on the vessel, send the result": 0.24408,
+    "saving_against_streaming": 2708.6
+   },
+   {
+    "share_of_frames_with_fish": 0.2,
+    "send every frame ashore": 661.111,
+    "send a clip when something happens": 661.111,
+    "analyse on the vessel, send the result": 0.97632,
+    "saving_against_streaming": 677.1
+   },
+   {
+    "share_of_frames_with_fish": 0.5,
+    "send every frame ashore": 661.111,
+    "send a clip when something happens": 661.111,
+    "analyse on the vessel, send the result": 2.4408,
+    "saving_against_streaming": 270.9
+   },
+   {
+    "share_of_frames_with_fish": 1.0,
+    "send every frame ashore": 661.111,
+    "send a clip when something happens": 661.111,
+    "analyse on the vessel, send the result": 4.8816,
+    "saving_against_streaming": 135.4
+   }
+  ],
+  "cost": [
+   {
+    "pounds_per_megabyte": 0.001,
+    "send every frame ashore": 119.0,
+    "send a clip when something happens": 119.0,
+    "analyse on the vessel, send the result": 0.18
+   },
+   {
+    "pounds_per_megabyte": 0.01,
+    "send every frame ashore": 1190.0,
+    "send a clip when something happens": 1190.0,
+    "analyse on the vessel, send the result": 1.76
+   },
+   {
+    "pounds_per_megabyte": 0.05,
+    "send every frame ashore": 5950.0,
+    "send a clip when something happens": 5950.0,
+    "analyse on the vessel, send the result": 8.79
+   },
+   {
+    "pounds_per_megabyte": 0.25,
+    "send every frame ashore": 29750.0,
+    "send a clip when something happens": 29750.0,
+    "analyse on the vessel, send the result": 43.93
+   },
+   {
+    "pounds_per_megabyte": 1.0,
+    "send every frame ashore": 119000.0,
+    "send a clip when something happens": 119000.0,
+    "analyse on the vessel, send the result": 175.74
+   },
+   {
+    "pounds_per_megabyte": 5.0,
+    "send every frame ashore": 595000.0,
+    "send a clip when something happens": 595000.0,
+    "analyse on the vessel, send the result": 878.69
+   }
+  ],
+  "feasibility": {
+   "trained model": {
+    "frame_budget_ms": 1000.0,
+    "milliseconds_per_frame": 14.343,
+    "share_of_one_core": 0.0143,
+    "keeps_up_on_one_core": true,
+    "highest_fps_on_one_core": 69.72
+   },
+   "int8": {
+    "frame_budget_ms": 1000.0,
+    "milliseconds_per_frame": 13.933,
+    "share_of_one_core": 0.0139,
+    "keeps_up_on_one_core": true,
+    "highest_fps_on_one_core": 71.77
+   },
+   "pruned": {
+    "frame_budget_ms": 1000.0,
+    "milliseconds_per_frame": 6.685,
+    "share_of_one_core": 0.0067,
+    "keeps_up_on_one_core": true,
+    "highest_fps_on_one_core": 149.59
+   },
+   "half resolution": {
+    "frame_budget_ms": 1000.0,
+    "milliseconds_per_frame": 4.234,
+    "share_of_one_core": 0.0042,
+    "keeps_up_on_one_core": true,
+    "highest_fps_on_one_core": 236.18
+   }
+  },
+  "fastest_milliseconds_per_frame": 4.234
+ },
+ "seconds": 6909.4
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "catchlens"
+version = "0.1.0"
+description = "Edge-deployable fish detection for vessel catch monitoring, with a measured accuracy, latency and bandwidth trade-off."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy<2",
+    "pandas",
+    "pyarrow",
+    "scikit-learn",
+    "scipy",
+    "pillow",
+    "matplotlib",
+    "requests",
+]
+
+[project.optional-dependencies]
+deep = ["torch", "torchvision"]
+dev = ["pytest"]
+
+[project.scripts]
+catchlens = "catchlens.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
